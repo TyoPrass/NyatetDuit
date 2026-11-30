@@ -1,19 +1,28 @@
 import 'package:catat_duit/app/routes/app_routes.dart';
+import 'package:catat_duit/src/feature/login/view/login_main_page.dart';
+import 'package:catat_duit/src/feature/splash_screen/cubit/splash_cubit.dart';
+import 'package:catat_duit/src/feature/splash_screen/view/splash_screen_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    // initialLocation: AppRouter.splash,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
         name: AppRoutes.splash,
-        // builder: (context, state) {
-        //   return BlocProvider(
-        //     return BlocProvidre
-        //   );
-        // },
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => SplashCubit()..init(),
+            child: const SplashScreenPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        name: AppRoutes.login,
+        builder: (context, state) => const LoginMainPage(),
       ),
     ],
   );
