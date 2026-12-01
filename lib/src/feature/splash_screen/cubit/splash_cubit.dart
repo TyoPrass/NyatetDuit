@@ -8,7 +8,7 @@ class SplashCubit extends Cubit<SplashState> {
   /// Runs initial app startup checks before navigating away from splash.
   Future<void> init() async {
     emit(const SplashLoading());
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 5));
 
     // TODO: Check saved session/token to decide authenticated vs unauthenticated.
     emit(const SplashUnauthenticated());

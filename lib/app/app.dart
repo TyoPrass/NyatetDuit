@@ -1,5 +1,5 @@
 import 'package:catat_duit/app/routes/app_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Root widget configuring routing and app-wide settings.
 class App extends StatelessWidget {
