@@ -1,5 +1,7 @@
+import 'package:catat_duit/src/feature/login/view_model/login_view_model.dart';
 import 'package:flutter/material.dart' hide Colors;
 import 'package:flutter/material.dart' as material show Colors;
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../constant/color.dart';
 import '../../../constant/text_style.dart';
@@ -174,7 +176,7 @@ class LoginMainPage extends StatelessWidget {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () => context.read<LoginViewModel>().registerPage(),
                               child: Text(
                                 'Daftar',
                                 style: AppTextStyle.semiBold.copyWith(
