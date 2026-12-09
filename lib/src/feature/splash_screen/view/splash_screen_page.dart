@@ -4,7 +4,7 @@ import 'package:catat_duit/src/constant/images.dart';
 import 'package:catat_duit/src/constant/text_style.dart';
 import 'package:catat_duit/src/feature/splash_screen/cubit/splash_cubit.dart';
 import 'package:catat_duit/src/feature/splash_screen/cubit/splash_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,8 +16,7 @@ class SplashScreenPage extends StatelessWidget {
     return BlocListener<SplashCubit, SplashState>(
       listener: (context, state) {
         if (state is SplashAuthenticated) {
-          // TODO: Uncomment when dashboard route is registered in AppRouter.
-          // context.go(AppRoutes.dashboard);
+          context.go(AppRoutes.dashboard);
         } else if (state is SplashUnauthenticated) {
           context.go(AppRoutes.login);
         }

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:catat_duit/src/feature/login/repo/login_repo.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/routes/app_router.dart';
@@ -6,10 +7,13 @@ import '../../../../app/routes/app_routes.dart';
 import 'login_state_model.dart';
 
 class LoginViewModel extends Cubit<LoginStateModel> {
+  final _repo = LoginRepo();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   LoginViewModel() : super(const LoginStateModel());
+
+  
 
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordObscured: !state.isPasswordObscured));
@@ -26,8 +30,17 @@ class LoginViewModel extends Cubit<LoginStateModel> {
 
     emit(state.copyWith(isLoading: true, clearError: true));
     try {
-      // TODO: Panggil LoginRepo di sini
-      await Future.delayed(const Duration(seconds: 1));
+      await _repo.loginWithEmail(email: email, password: password);
+      emit(state.copyWith(isLoading: false, isSuccess: true));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> loginWithGoogle() async {
+    emit(state.copyWith(isLoading: true, clearError: true));
+    try {
+      await _repo.signInWithGoogle();
       emit(state.copyWith(isLoading: false, isSuccess: true));
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));

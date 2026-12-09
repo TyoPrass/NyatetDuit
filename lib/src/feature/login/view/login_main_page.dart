@@ -1,8 +1,10 @@
+import 'package:catat_duit/app/routes/app_routes.dart';
 import 'package:catat_duit/src/feature/login/view_model/login_state_model.dart';
 import 'package:catat_duit/src/feature/login/view_model/login_view_model.dart';
-import 'package:flutter/material.dart' hide Colors;
-import 'package:flutter/material.dart' as material show Colors;
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../constant/color.dart';
 import '../../../constant/text_style.dart';
@@ -23,7 +25,7 @@ class LoginMainPage extends StatelessWidget {
           );
         }
         if (state.isSuccess) {
-          // TODO: Navigasi ke halaman utama setelah login berhasil
+          context.go(AppRoutes.dashboard);
         }
       },
       child: Scaffold(
@@ -68,7 +70,7 @@ class LoginMainPage extends StatelessWidget {
                       const SizedBox(height: 28),
 
                       // Google Login Button
-                      _buildGoogleButton(),
+                      _buildGoogleButton(context),
 
                       const SizedBox(height: 24),
 
@@ -309,12 +311,17 @@ class LoginMainPage extends StatelessWidget {
     );
   }
 
-  Widget _buildGoogleButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: 50,
-      child: OutlinedButton(
-        onPressed: () {},
+  Widget _buildGoogleButton(BuildContext context) {
+    return BlocBuilder<LoginViewModel, LoginStateModel>(
+      buildWhen: (prev, curr) => prev.isLoading != curr.isLoading,
+      builder: (context, state) {
+        return SizedBox(
+          width: double.infinity,
+          height: 50,
+          child: OutlinedButton(
+            onPressed: state.isLoading
+                ? null
+                : () => context.read<LoginViewModel>().loginWithGoogle(),
         style: OutlinedButton.styleFrom(
           backgroundColor: material.Colors.white,
           foregroundColor: Colors.neutralDark,
@@ -324,24 +331,26 @@ class LoginMainPage extends StatelessWidget {
           ),
           elevation: 0,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CustomPaint(
-              size: Size(18, 18),
-              painter: _GoogleLogoPainter(),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CustomPaint(
+                  size: Size(18, 18),
+                  painter: _GoogleLogoPainter(),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  'Lanjutkan dengan Google',
+                  style: AppTextStyle.semiBold.copyWith(
+                    fontSize: 14,
+                    color: Colors.neutralDark,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 10),
-            Text(
-              'Lanjutkan dengan Google',
-              style: AppTextStyle.semiBold.copyWith(
-                fontSize: 14,
-                color: Colors.neutralDark,
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 

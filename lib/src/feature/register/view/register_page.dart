@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart' hide Colors;
-import 'package:flutter/material.dart' as material show Colors;
+import 'package:catat_duit/src/feature/register/view_model/register_state.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../constant/color.dart';
 import '../../../constant/text_style.dart';
 import '../view_model/register_view_model.dart';
@@ -11,9 +14,23 @@ class RegisterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.neutralLight,
-      body: SafeArea(
+    return BlocListener<RegisterViewModel, RegisterState>(
+      listenWhen: (previous, current) =>
+          previous.errorMessage != current.errorMessage ||
+          previous.isSuccess != current.isSuccess,
+      listener: (context, state) {
+        if (state.errorMessage != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.errorMessage!)),
+          );
+        }
+        if (state.isSuccess) {
+          context.go(AppRoutes.dashboard);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Colors.neutralLight,
+        body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
@@ -48,7 +65,7 @@ class RegisterPage extends StatelessWidget {
               const SizedBox(height: 28),
 
               // Google Register Button
-              _buildGoogleButton(),
+              _buildGoogleButton(context),
 
               const SizedBox(height: 24),
 
@@ -198,6 +215,7 @@ class RegisterPage extends StatelessWidget {
             ],
           ),
         ),
+        ),
       ),
     );
   }
@@ -246,12 +264,12 @@ class RegisterPage extends StatelessWidget {
     );
   }
 
-  Widget _buildGoogleButton() {
+  Widget _buildGoogleButton(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: 50,
       child: OutlinedButton(
-        onPressed: () {},
+        onPressed: () => context.read<RegisterViewModel>().registerWithGoogle(),
         style: OutlinedButton.styleFrom(
           backgroundColor: material.Colors.white,
           foregroundColor: Colors.neutralDark,

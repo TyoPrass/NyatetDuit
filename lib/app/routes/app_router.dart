@@ -1,4 +1,6 @@
 import 'package:catat_duit/app/routes/app_routes.dart';
+import 'package:catat_duit/src/feature/dashboard/view/dashboard_page.dart';
+import 'package:catat_duit/src/feature/dashboard/view_model/dashboard_view_model.dart';
 import 'package:catat_duit/src/feature/login/view/login_main_page.dart';
 import 'package:catat_duit/src/feature/register/view/register_page.dart';
 import 'package:catat_duit/src/feature/splash_screen/cubit/splash_cubit.dart';
@@ -40,6 +42,16 @@ class AppRouter {
           return BlocProvider(
             create: (context) => RegisterViewModel(),
             child: const RegisterPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.dashboard,
+        name: AppRoutes.dashboard,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => DashboardViewModel()..loadUser(),
+            child: const DashboardPage(),
           );
         },
       ),
