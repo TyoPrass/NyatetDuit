@@ -1,8 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-class LoginState extends Equatable {
-  const LoginState();
-
+class DashboardState extends Equatable {
   @override
   List<Object?> get props => [];
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "770503492227",
+    "project_id": "nyatet-duit-d17bd",
+    "storage_bucket": "nyatet-duit-d17bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:770503492227:android:373086c20aef470373d1b6",
+        "android_client_info": {
+          "package_name": "com.example.catat_duit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBteo5hicuucMD6bUsaM_iiWv2V2nKGeLE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

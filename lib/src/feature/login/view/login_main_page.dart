@@ -1,3 +1,4 @@
+import 'package:catat_duit/src/feature/login/view_model/login_state_model.dart';
 import 'package:catat_duit/src/feature/login/view_model/login_view_model.dart';
 import 'package:flutter/material.dart' hide Colors;
 import 'package:flutter/material.dart' as material show Colors;
@@ -11,7 +12,21 @@ class LoginMainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocListener<LoginViewModel, LoginStateModel>(
+      listenWhen: (prev, curr) =>
+          prev.errorMessage != curr.errorMessage ||
+          prev.isSuccess != curr.isSuccess,
+      listener: (context, state) {
+        if (state.errorMessage != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.errorMessage!)),
+          );
+        }
+        if (state.isSuccess) {
+          // TODO: Navigasi ke halaman utama setelah login berhasil
+        }
+      },
+      child: Scaffold(
       backgroundColor: Colors.neutralLight,
       body: SafeArea(
         child: LayoutBuilder(
@@ -72,6 +87,8 @@ class LoginMainPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       TextField(
+                        controller:
+                            context.read<LoginViewModel>().emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
                         style: AppTextStyle.regular.copyWith(
@@ -94,25 +111,38 @@ class LoginMainPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      TextField(
-                        obscureText: true,
-                        textInputAction: TextInputAction.done,
-                        style: AppTextStyle.regular.copyWith(
-                          fontSize: 14,
-                          color: Colors.neutralDark,
-                        ),
-                        decoration: _inputDecoration(
-                          hintText: 'Masukkan kata sandi',
-                          suffixIcon: IconButton(
-                            onPressed: () {},
-                            splashRadius: 20,
-                            icon: const Icon(
-                              Icons.visibility_off_outlined,
-                              size: 20,
-                              color: Colors.neutral,
+                      BlocBuilder<LoginViewModel, LoginStateModel>(
+                        buildWhen: (prev, curr) =>
+                            prev.isPasswordObscured != curr.isPasswordObscured,
+                        builder: (context, state) {
+                          return TextField(
+                            controller: context
+                                .read<LoginViewModel>()
+                                .passwordController,
+                            obscureText: state.isPasswordObscured,
+                            textInputAction: TextInputAction.done,
+                            style: AppTextStyle.regular.copyWith(
+                              fontSize: 14,
+                              color: Colors.neutralDark,
                             ),
-                          ),
-                        ),
+                            decoration: _inputDecoration(
+                              hintText: 'Masukkan kata sandi',
+                              suffixIcon: IconButton(
+                                onPressed: () => context
+                                    .read<LoginViewModel>()
+                                    .togglePasswordVisibility(),
+                                splashRadius: 20,
+                                icon: Icon(
+                                  state.isPasswordObscured
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  size: 20,
+                                  color: Colors.neutral,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
 
                       const SizedBox(height: 10),
@@ -138,27 +168,46 @@ class LoginMainPage extends StatelessWidget {
                       const SizedBox(height: 24),
 
                       // Primary CTA Button ("Masuk")
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.primary,
-                            foregroundColor: Colors.neutralDark,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                      BlocBuilder<LoginViewModel, LoginStateModel>(
+                        buildWhen: (prev, curr) =>
+                            prev.isLoading != curr.isLoading,
+                        builder: (context, state) {
+                          return SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: ElevatedButton(
+                              onPressed: state.isLoading
+                                  ? null
+                                  : () => context
+                                        .read<LoginViewModel>()
+                                        .login(),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.primary,
+                                foregroundColor: Colors.neutralDark,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: state.isLoading
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.neutralLight,
+                                      ),
+                                    )
+                                  : Text(
+                                      'Masuk',
+                                      style: AppTextStyle.semiBold.copyWith(
+                                        fontSize: 14.5,
+                                        color: Colors.neutralLight,
+                                      ),
+                                    ),
                             ),
-                          ),
-                          child: Text(
-                            'Masuk',
-                            style: AppTextStyle.semiBold.copyWith(
-                              fontSize: 14.5,
-                              color: Colors.neutralLight,
-                            ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
 
                       const SizedBox(height: 24),
@@ -211,6 +260,7 @@ class LoginMainPage extends StatelessWidget {
             );
           },
         ),
+      ),
       ),
     );
   }
