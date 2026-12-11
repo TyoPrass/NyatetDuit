@@ -14,207 +14,235 @@ class RegisterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<RegisterViewModel>();
+
     return BlocListener<RegisterViewModel, RegisterState>(
       listenWhen: (previous, current) =>
           previous.errorMessage != current.errorMessage ||
           previous.isSuccess != current.isSuccess,
       listener: (context, state) {
         if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.errorMessage!)));
         }
         if (state.isSuccess) {
-          context.go(AppRoutes.dashboard);
+          context.go(AppRoutes.login);
         }
       },
       child: Scaffold(
         backgroundColor: Colors.neutralLight,
         body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 24),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 24),
 
-              // Top Header
-              _buildHeader(),
+                // Top Header
+                _buildHeader(),
 
-              const SizedBox(height: 36),
+                const SizedBox(height: 36),
 
-              // Hero Title & Subtitle
-              Text(
-                'Mulai langkah\nbaikmu.',
-                style: AppTextStyle.bold.copyWith(
-                  fontSize: 30,
-                  height: 1.18,
-                  letterSpacing: -0.6,
-                  color: Colors.neutralDark,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'Kelola keuangan lebih terarah, mulai hari ini.',
-                style: AppTextStyle.regular.copyWith(
-                  fontSize: 13.5,
-                  color: Colors.neutral,
-                ),
-              ),
-
-              const SizedBox(height: 28),
-
-              // Google Register Button
-              _buildGoogleButton(context),
-
-              const SizedBox(height: 24),
-
-              // Divider
-              _buildDivider(),
-
-              const SizedBox(height: 24),
-
-              // Full Name Field
-              Text(
-                'Nama lengkap',
-                style: AppTextStyle.semiBold.copyWith(
-                  fontSize: 13,
-                  color: Colors.neutralDark,
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                keyboardType: TextInputType.name,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                style: AppTextStyle.regular.copyWith(
-                  fontSize: 14,
-                  color: Colors.neutralDark,
-                ),
-                decoration: _inputDecoration(hintText: 'Masukkan nama lengkap'),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Email Field
-              Text(
-                'Email',
-                style: AppTextStyle.semiBold.copyWith(
-                  fontSize: 13,
-                  color: Colors.neutralDark,
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                style: AppTextStyle.regular.copyWith(
-                  fontSize: 14,
-                  color: Colors.neutralDark,
-                ),
-                decoration: _inputDecoration(hintText: 'nama@email.com'),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Password Field
-              Text(
-                'Kata sandi',
-                style: AppTextStyle.semiBold.copyWith(
-                  fontSize: 13,
-                  color: Colors.neutralDark,
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                obscureText: true,
-                textInputAction: TextInputAction.done,
-                style: AppTextStyle.regular.copyWith(
-                  fontSize: 14,
-                  color: Colors.neutralDark,
-                ),
-                decoration: _inputDecoration(
-                  hintText: 'Buat kata sandi',
-                  suffixIcon: IconButton(
-                    onPressed: () {},
-                    splashRadius: 20,
-                    icon: const Icon(
-                      Icons.visibility_off_outlined,
-                      size: 20,
-                      color: Colors.neutral,
-                    ),
+                // Hero Title & Subtitle
+                Text(
+                  'Mulai langkah\nbaikmu.',
+                  style: AppTextStyle.bold.copyWith(
+                    fontSize: 30,
+                    height: 1.18,
+                    letterSpacing: -0.6,
+                    color: Colors.neutralDark,
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Gunakan minimal 8 karakter.',
-                style: AppTextStyle.regular.copyWith(
-                  fontSize: 12,
-                  color: Colors.neutral,
-                ),
-              ),
-
-              const SizedBox(height: 28),
-
-              // Primary CTA Button ("Buat akun")
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.primary,
-                    foregroundColor: Colors.neutralDark,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    'Buat akun',
-                    style: AppTextStyle.semiBold.copyWith(
-                      fontSize: 14.5,
-                      color: Colors.neutralDark,
-                    ),
+                const SizedBox(height: 10),
+                Text(
+                  'Kelola keuangan lebih terarah, mulai hari ini.',
+                  style: AppTextStyle.regular.copyWith(
+                    fontSize: 13.5,
+                    color: Colors.neutral,
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 28),
 
-              // Login Prompt
-              Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Sudah punya akun? ',
+                // Google Register Button
+                _buildGoogleButton(context, viewModel),
+
+                const SizedBox(height: 24),
+
+                // Divider
+                _buildDivider(),
+
+                const SizedBox(height: 24),
+
+                // Full Name Field
+                Text(
+                  'Nama lengkap',
+                  style: AppTextStyle.semiBold.copyWith(
+                    fontSize: 13,
+                    color: Colors.neutralDark,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: viewModel.nameController,
+                  keyboardType: TextInputType.name,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  style: AppTextStyle.regular.copyWith(
+                    fontSize: 14,
+                    color: Colors.neutralDark,
+                  ),
+                  decoration: _inputDecoration(
+                    hintText: 'Masukkan nama lengkap',
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Email Field
+                Text(
+                  'Email',
+                  style: AppTextStyle.semiBold.copyWith(
+                    fontSize: 13,
+                    color: Colors.neutralDark,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: viewModel.emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  style: AppTextStyle.regular.copyWith(
+                    fontSize: 14,
+                    color: Colors.neutralDark,
+                  ),
+                  decoration: _inputDecoration(hintText: 'nama@email.com'),
+                ),
+
+                const SizedBox(height: 16),
+
+                // Password Field
+                Text(
+                  'Kata sandi',
+                  style: AppTextStyle.semiBold.copyWith(
+                    fontSize: 13,
+                    color: Colors.neutralDark,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                BlocBuilder<RegisterViewModel, RegisterState>(
+                  buildWhen: (previous, current) =>
+                      previous.isPasswordObscured != current.isPasswordObscured,
+                  builder: (context, state) {
+                    return TextField(
+                      controller: viewModel.passwordController,
+                      obscureText: state.isPasswordObscured,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => viewModel.register(),
                       style: AppTextStyle.regular.copyWith(
-                        fontSize: 13,
-                        color: Colors.neutral,
+                        fontSize: 14,
+                        color: Colors.neutralDark,
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () =>
-                          context.read<RegisterViewModel>().loginPage(),
-
-                      child: Text(
-                        'Masuk',
-                        style: AppTextStyle.semiBold.copyWith(
-                          fontSize: 13,
-                          color: Colors.primary,
+                      decoration: _inputDecoration(
+                        hintText: 'Buat kata sandi',
+                        suffixIcon: IconButton(
+                          onPressed: viewModel.togglePasswordVisibility,
+                          splashRadius: 20,
+                          icon: Icon(
+                            state.isPasswordObscured
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                            size: 20,
+                            color: Colors.neutral,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    );
+                  },
                 ),
-              ),
+                const SizedBox(height: 8),
+                Text(
+                  'Gunakan minimal 8 karakter.',
+                  style: AppTextStyle.regular.copyWith(
+                    fontSize: 12,
+                    color: Colors.neutral,
+                  ),
+                ),
 
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 28),
+
+                // Primary CTA Button ("Buat akun")
+                BlocBuilder<RegisterViewModel, RegisterState>(
+                  buildWhen: (previous, current) =>
+                      previous.isLoading != current.isLoading,
+                  builder: (context, state) {
+                    return SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: state.isLoading ? null : viewModel.register,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.primary,
+                          foregroundColor: Colors.neutralDark,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: state.isLoading
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.neutralDark,
+                                ),
+                              )
+                            : Text(
+                                'Buat akun',
+                                style: AppTextStyle.semiBold.copyWith(
+                                  fontSize: 14.5,
+                                  color: Colors.neutralDark,
+                                ),
+                              ),
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 24),
+
+                // Login Prompt
+                Center(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Sudah punya akun? ',
+                        style: AppTextStyle.regular.copyWith(
+                          fontSize: 13,
+                          color: Colors.neutral,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: viewModel.loginPage,
+                        child: Text(
+                          'Masuk',
+                          style: AppTextStyle.semiBold.copyWith(
+                            fontSize: 13,
+                            color: Colors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
-        ),
         ),
       ),
     );
@@ -264,39 +292,44 @@ class RegisterPage extends StatelessWidget {
     );
   }
 
-  Widget _buildGoogleButton(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 50,
-      child: OutlinedButton(
-        onPressed: () => context.read<RegisterViewModel>().registerWithGoogle(),
-        style: OutlinedButton.styleFrom(
-          backgroundColor: material.Colors.white,
-          foregroundColor: Colors.neutralDark,
-          side: const BorderSide(color: Color(0xFFDCE3EC), width: 1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 0,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CustomPaint(
-              size: Size(18, 18),
-              painter: _GoogleLogoPainter(),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              'Lanjutkan dengan Google',
-              style: AppTextStyle.semiBold.copyWith(
-                fontSize: 14,
-                color: Colors.neutralDark,
+  Widget _buildGoogleButton(BuildContext context, RegisterViewModel viewModel) {
+    return BlocBuilder<RegisterViewModel, RegisterState>(
+      buildWhen: (previous, current) => previous.isLoading != current.isLoading,
+      builder: (context, state) {
+        return SizedBox(
+          width: double.infinity,
+          height: 50,
+          child: OutlinedButton(
+            onPressed: state.isLoading ? null : viewModel.registerWithGoogle,
+            style: OutlinedButton.styleFrom(
+              backgroundColor: material.Colors.white,
+              foregroundColor: Colors.neutralDark,
+              side: const BorderSide(color: Color(0xFFDCE3EC), width: 1),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
+              elevation: 0,
             ),
-          ],
-        ),
-      ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CustomPaint(
+                  size: Size(18, 18),
+                  painter: _GoogleLogoPainter(),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  'Lanjutkan dengan Google',
+                  style: AppTextStyle.semiBold.copyWith(
+                    fontSize: 14,
+                    color: Colors.neutralDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 

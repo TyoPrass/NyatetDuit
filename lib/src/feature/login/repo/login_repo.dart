@@ -1,17 +1,17 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginRepo {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   static Future<void>? _googleSignInInitialization;
 
+  static const String _webClientId =
+      '770503492227-gvnr15gk6s14oh9q3ak06s9n7kjo89el.apps.googleusercontent.com';
+
   Future<void> _ensureGoogleSignInInitialized() async {
-    final initialization = _googleSignInInitialization ??=
-        GoogleSignIn.instance.initialize(
-          serverClientId:
-              '770503492227-gvnr15gk6s14oh9q3ak06s9n7kjo89el.apps.googleusercontent.com',
-        );
+    final initialization = _googleSignInInitialization ??= GoogleSignIn.instance
+        .initialize(serverClientId: _webClientId);
     try {
       await initialization;
     } catch (_) {
@@ -55,12 +55,22 @@ class LoginRepo {
 
       return await _auth.signInWithCredential(credential);
     } on GoogleSignInException catch (e) {
+      debugPrint(
+        'GoogleSignInException -> code: ${e.code}, desc: ${e.description}',
+      );
+
       if (e.code == GoogleSignInExceptionCode.canceled) {
+        if (e.description != null && e.description!.isNotEmpty) {
+          throw 'Login Google gagal/dibatalkan: ${e.description}';
+        }
         throw 'Login Google dibatalkan.';
       }
-      throw e.description ?? 'Gagal masuk dengan Google.';
+
+      throw e.description ?? 'Gagal masuk dengan Google (${e.code}).';
     } on FirebaseAuthException catch (e) {
       throw _mapAuthError(e);
+    } catch (e) {
+      throw 'Terjadi kesalahan: $e';
     }
   }
 
