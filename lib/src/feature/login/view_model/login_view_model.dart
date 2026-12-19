@@ -13,8 +13,6 @@ class LoginViewModel extends Cubit<LoginStateModel> {
 
   LoginViewModel() : super(const LoginStateModel());
 
-  
-
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordObscured: !state.isPasswordObscured));
   }

@@ -24,6 +24,11 @@ class DashboardViewModel extends Cubit<DashboardState> {
     ));
   }
 
+  void changeTab(int index) {
+    if (index == state.currentIndex) return;
+    emit(state.copyWith(currentIndex: index));
+  }
+
   Future<void> logout() async {
     emit(state.copyWith(isLoading: true, clearError: true));
     try {

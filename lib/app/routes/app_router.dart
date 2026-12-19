@@ -1,10 +1,14 @@
 import 'package:catat_duit/app/routes/app_routes.dart';
+import 'package:catat_duit/src/feature/balance/view/balance_page.dart';
+import 'package:catat_duit/src/feature/balance/view_model/balance_view_model.dart';
 import 'package:catat_duit/src/feature/dashboard/view/dashboard_page.dart';
 import 'package:catat_duit/src/feature/dashboard/view_model/dashboard_view_model.dart';
 import 'package:catat_duit/src/feature/login/view/login_main_page.dart';
 import 'package:catat_duit/src/feature/register/view/register_page.dart';
 import 'package:catat_duit/src/feature/splash_screen/cubit/splash_cubit.dart';
 import 'package:catat_duit/src/feature/splash_screen/view/splash_screen_page.dart';
+import 'package:catat_duit/src/feature/transaction/view/transcation_page.dart';
+import 'package:catat_duit/src/feature/transaction/view_model/transcation_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,6 +56,26 @@ class AppRouter {
           return BlocProvider(
             create: (context) => DashboardViewModel()..loadUser(),
             child: const DashboardPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.transaction,
+        name: AppRoutes.transaction,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => TranscationViewModel(),
+            child: const TranscationPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.balance,
+        name: AppRoutes.balance,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => BalanceViewModel(),
+            child: const BalancePage(),
           );
         },
       ),
