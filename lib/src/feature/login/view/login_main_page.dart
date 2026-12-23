@@ -1,5 +1,5 @@
 import 'package:catat_duit/app/routes/app_routes.dart';
-import 'package:catat_duit/src/feature/login/view_model/login_state_model.dart';
+import 'package:catat_duit/src/feature/login/view_model/login_state.dart';
 import 'package:catat_duit/src/feature/login/view_model/login_view_model.dart';
 import 'package:material_ui/material_ui.dart' hide Colors;
 import 'package:material_ui/material_ui.dart' as material show Colors;

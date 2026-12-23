@@ -4,6 +4,8 @@ import 'package:catat_duit/src/feature/balance/view_model/balance_view_model.dar
 import 'package:catat_duit/src/feature/dashboard/view/dashboard_page.dart';
 import 'package:catat_duit/src/feature/dashboard/view_model/dashboard_view_model.dart';
 import 'package:catat_duit/src/feature/login/view/login_main_page.dart';
+import 'package:catat_duit/src/feature/profil/view/profil_page.dart';
+import 'package:catat_duit/src/feature/profil/view_model/profile_view_model.dart';
 import 'package:catat_duit/src/feature/register/view/register_page.dart';
 import 'package:catat_duit/src/feature/splash_screen/cubit/splash_cubit.dart';
 import 'package:catat_duit/src/feature/splash_screen/view/splash_screen_page.dart';
@@ -76,6 +78,16 @@ class AppRouter {
           return BlocProvider(
             create: (context) => BalanceViewModel(),
             child: const BalancePage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        name: AppRoutes.profile,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => ProfileViewModel(),
+            child: const ProfilePage(),
           );
         },
       ),

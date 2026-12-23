@@ -5,4 +5,5 @@ class AppRoutes {
   static const String dashboard = '/dashboard';
   static const String transaction = '/transaction';
   static const String balance = '/balance';
+  static const String profile = '/profile';
 }

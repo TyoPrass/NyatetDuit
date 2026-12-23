@@ -6,6 +6,8 @@ import '../../../../app/routes/app_routes.dart';
 import '../../../constant/color.dart';
 import '../../balance/view/balance_page.dart';
 import '../../balance/view_model/balance_view_model.dart';
+import '../../profil/view/profil_page.dart' show ProfilePage;
+import '../../profil/view_model/profile_view_model.dart';
 import '../../transaction/view/transcation_page.dart';
 import '../../transaction/view_model/transcation_view_model.dart';
 import '../view_model/dashboard_state.dart';
@@ -59,7 +61,10 @@ class DashboardPage extends StatelessWidget {
                   create: (_) => BalanceViewModel(),
                   child: const BalancePage(),
                 ),
-                const Center(child: Text('Profil Page')),
+                BlocProvider(
+                  create: (_) => ProfileViewModel(),
+                  child: const ProfilePage(),
+                ),
               ],
             ),
           );

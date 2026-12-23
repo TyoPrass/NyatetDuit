@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/routes/app_router.dart';
 import '../../../../app/routes/app_routes.dart';
-import 'login_state_model.dart';
+import 'login_state.dart';
 
 class LoginViewModel extends Cubit<LoginStateModel> {
   final _repo = LoginRepo();

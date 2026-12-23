@@ -22,7 +22,9 @@ class DashboardBottomNav extends StatelessWidget {
       case 1:
         context.go(AppRoutes.transaction);
       case 2:
-        context.go(AppRoutes.transaction);
+        context.go(AppRoutes.balance);
+      case 3:
+        context.go(AppRoutes.profile);
     }
   }
 
