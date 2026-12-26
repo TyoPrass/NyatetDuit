@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
 
+import '../../../../constant/color.dart';
 import '../../../../constant/text_style.dart';
 
 class DashboardQuickActions extends StatelessWidget {
@@ -21,7 +23,8 @@ class DashboardQuickActions extends StatelessWidget {
               style: AppTextStyle.bold.copyWith(fontSize: 14),
             ),
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0EA5E9),
+              backgroundColor: Colors.primary,
+              foregroundColor: material.Colors.white,
               minimumSize: const Size.fromHeight(52),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -41,7 +44,7 @@ class DashboardQuickActions extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFFC62828),
               backgroundColor: const Color(0xFFFFFFFF),
-              side: const BorderSide(color: Color(0xFFE1ECF4)),
+              side: const BorderSide(color: Color(0xFFE0F2FE)),
               minimumSize: const Size.fromHeight(52),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),

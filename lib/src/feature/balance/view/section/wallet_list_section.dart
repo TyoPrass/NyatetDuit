@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
+
+import '../../../../constant/color.dart';
+import '../../../../constant/text_style.dart';
 
 class WalletListSection extends StatelessWidget {
   const WalletListSection({super.key});
@@ -8,12 +12,11 @@ class WalletListSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Dompet saya',
-          style: TextStyle(
+          style: AppTextStyle.extraBold.copyWith(
             fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: Colors.neutralDark,
           ),
         ),
         const SizedBox(height: 14),
@@ -63,7 +66,7 @@ class _WalletCardItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: material.Colors.white,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -72,7 +75,7 @@ class _WalletCardItem extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: const Color(0xFFE0F2FE)),
           ),
           child: Row(
             children: [
@@ -80,10 +83,10 @@ class _WalletCardItem extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF5FC),
+                  color: const Color(0xFFE0F2FE),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: const Color(0xFF0284C7), size: 22),
+                child: Icon(icon, color: Colors.tertiary, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -92,19 +95,17 @@ class _WalletCardItem extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: AppTextStyle.bold.copyWith(
                         fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: Colors.neutralDark,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: AppTextStyle.regular.copyWith(
                         fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: Colors.neutral,
                       ),
                     ),
                   ],
@@ -113,16 +114,15 @@ class _WalletCardItem extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 amount,
-                style: const TextStyle(
+                style: AppTextStyle.extraBold.copyWith(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: Colors.neutralDark,
                 ),
               ),
               const SizedBox(width: 6),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: Color(0xFF64748B),
+                color: Colors.neutral,
                 size: 20,
               ),
             ],

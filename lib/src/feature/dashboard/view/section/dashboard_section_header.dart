@@ -33,14 +33,14 @@ class DashboardSectionHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: const Color(0xFFDDF0FB),
+              color: const Color(0xFFE0F2FE),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               '$count',
               style: AppTextStyle.bold.copyWith(
                 fontSize: 12,
-                color: const Color(0xFF0369A1),
+                color: Colors.tertiary,
               ),
             ),
           ),
@@ -52,7 +52,7 @@ class DashboardSectionHeader extends StatelessWidget {
             actionLabel,
             style: AppTextStyle.bold.copyWith(
               fontSize: 13,
-              color: const Color(0xFF0369A1),
+              color: Colors.tertiary,
             ),
           ),
         ),

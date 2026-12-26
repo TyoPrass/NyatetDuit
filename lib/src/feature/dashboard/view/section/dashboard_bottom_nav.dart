@@ -35,7 +35,7 @@ class DashboardBottomNav extends StatelessWidget {
       onDestinationSelected: (index) =>
           _handleDestinationSelected(context, index),
       backgroundColor: const Color(0xFFFFFFFF),
-      indicatorColor: const Color(0xFFDDF0FB),
+      indicatorColor: const Color(0xFFE0F2FE),
       destinations: const [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),

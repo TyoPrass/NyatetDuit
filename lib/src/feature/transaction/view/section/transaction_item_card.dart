@@ -24,10 +24,10 @@ class TransactionItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconBgColor = isIncome
-        ? const Color(0xFFDDF0FB)
+        ? const Color(0xFFE0F2FE)
         : const Color(0xFFFDEAEA);
     final accentColor = isIncome
-        ? const Color(0xFF0369A1)
+        ? Colors.tertiary
         : const Color(0xFFC62828);
 
     return Padding(
@@ -40,7 +40,7 @@ class TransactionItemCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFFFFFFFF),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE1ECF4)),
+            border: Border.all(color: const Color(0xFFE0F2FE)),
           ),
           child: Row(
             children: [

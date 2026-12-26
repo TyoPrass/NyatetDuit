@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
+
+import '../../../../constant/color.dart';
+import '../../../../constant/text_style.dart';
 
 class TotalBalanceCard extends StatelessWidget {
   const TotalBalanceCard({super.key});
@@ -9,8 +13,12 @@ class TotalBalanceCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF03699B),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Colors.primary, Colors.tertiary],
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -18,13 +26,12 @@ class TotalBalanceCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'TOTAL SALDO DOMPET',
-                style: TextStyle(
+                style: AppTextStyle.bold.copyWith(
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
-                  color: Color(0xFFD6EDF8),
+                  color: material.Colors.white.withValues(alpha: 0.85),
                 ),
               ),
               Container(
@@ -33,37 +40,34 @@ class TotalBalanceCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0F2FE),
-                  borderRadius: BorderRadius.circular(20),
+                  color: material.Colors.white,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text(
+                child: Text(
                   '3 dompet aktif',
-                  style: TextStyle(
+                  style: AppTextStyle.semiBold.copyWith(
                     fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF03699B),
+                    color: Colors.neutralDark,
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'Rp14.850.000',
-            style: TextStyle(
+            style: AppTextStyle.extraBold.copyWith(
               fontSize: 34,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: material.Colors.white,
               letterSpacing: -0.5,
             ),
           ),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'Tunai  •  BCA  •  GoPay',
-            style: TextStyle(
+            style: AppTextStyle.medium.copyWith(
               fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFFD6EDF8),
+              color: material.Colors.white.withValues(alpha: 0.85),
             ),
           ),
         ],

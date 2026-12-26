@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart' hide Colors;
 
+import '../../../../constant/color.dart';
 import 'dashboard_summary_card.dart';
 
 class DashboardIncomeExpenseSummary extends StatelessWidget {
@@ -15,9 +16,9 @@ class DashboardIncomeExpenseSummary extends StatelessWidget {
             amount: '+Rp8.500.000',
             caption: 'Bulan ini',
             icon: Icons.arrow_downward,
-            color: Color(0xFF0369A1),
+            color: Colors.tertiary,
             backgroundColor: Color(0xFFFFFFFF),
-            iconBackgroundColor: Color(0xFFDDF0FB),
+            iconBackgroundColor: Color(0xFFE0F2FE),
           ),
         ),
         SizedBox(width: 12),

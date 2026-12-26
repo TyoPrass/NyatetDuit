@@ -1,7 +1,9 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
 
+import '../../../../app/routes/app_routes.dart';
 import '../../../constant/color.dart';
-import 'section/add_transaction_button.dart';
 import 'section/transaction_filter_tabs.dart';
 import 'section/transaction_history_list.dart';
 import 'section/transaction_search_filter_bar.dart';
@@ -15,23 +17,29 @@ class TranscationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.neutralLight,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.push(AppRoutes.addTransaction),
+        backgroundColor: Colors.primary,
+        foregroundColor: material.Colors.white,
+        elevation: 4,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add, size: 28),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 88),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const TransactionHeader(),
-              const SizedBox(height: 16),
-              const TransactionHeaderSearchFilterBar(),
-              const SizedBox(height: 16),
-              const TransactionSummaryCards(),
-              const SizedBox(height: 16),
-              AddTransactionButton(onPressed: () {}),
-              const SizedBox(height: 20),
-              const BalanceFilterTabs(),
-              const SizedBox(height: 20),
-              const TransactionHistoryList(),
+            children: const [
+              TransactionHeader(),
+              SizedBox(height: 16),
+              TransactionHeaderSearchFilterBar(),
+              SizedBox(height: 16),
+              TransactionSummaryCards(),
+              SizedBox(height: 20),
+              BalanceFilterTabs(),
+              SizedBox(height: 20),
+              TransactionHistoryList(),
             ],
           ),
         ),

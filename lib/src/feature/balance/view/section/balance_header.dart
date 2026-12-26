@@ -1,4 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+
+import '../../../../constant/color.dart';
+import '../../../../constant/text_style.dart';
 
 class BalanceHeader extends StatelessWidget {
   const BalanceHeader({super.key});
@@ -7,23 +10,21 @@ class BalanceHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: const [
+      children: [
         Text(
           'Dompet',
-          style: TextStyle(
+          style: AppTextStyle.extraBold.copyWith(
             fontSize: 30,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: Colors.neutralDark,
             letterSpacing: -0.5,
           ),
         ),
-        SizedBox(height: 6),
+        const SizedBox(height: 6),
         Text(
           'Pantau saldo tiap dompet di satu tempat.',
-          style: TextStyle(
+          style: AppTextStyle.regular.copyWith(
             fontSize: 14,
-            fontWeight: FontWeight.w400,
-            color: Color(0xFF64748B),
+            color: Colors.neutral,
           ),
         ),
       ],

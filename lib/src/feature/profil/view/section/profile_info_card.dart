@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
+
+import '../../../../constant/color.dart';
+import '../../../../constant/text_style.dart';
 
 class ProfileInfoCard extends StatelessWidget {
   const ProfileInfoCard({super.key, this.onEditProfile});
@@ -11,9 +15,9 @@ class ProfileInfoCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: material.Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: const Color(0xFFE0F2FE)),
       ),
       child: Column(
         children: [
@@ -21,33 +25,31 @@ class ProfileInfoCard extends StatelessWidget {
             children: [
               const CircleAvatar(
                 radius: 28,
-                backgroundColor: Color(0xFFE2E8F0),
+                backgroundColor: Color(0xFFE0F2FE),
                 child: Icon(
                   Icons.person_rounded,
                   size: 32,
-                  color: Color(0xFF64748B),
+                  color: Colors.neutral,
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Mandiri',
-                      style: TextStyle(
+                      style: AppTextStyle.extraBold.copyWith(
                         fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: Colors.neutralDark,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
                       'mandiri@example.com',
-                      style: TextStyle(
+                      style: AppTextStyle.regular.copyWith(
                         fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF64748B),
+                        color: Colors.neutral,
                       ),
                     ),
                   ],
@@ -62,12 +64,11 @@ class ProfileInfoCard extends StatelessWidget {
                   color: const Color(0xFFE0F2FE),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
+                child: Text(
                   'Aktif',
-                  style: TextStyle(
+                  style: AppTextStyle.bold.copyWith(
                     fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF03699B),
+                    color: Colors.tertiary,
                   ),
                 ),
               ),
@@ -80,19 +81,16 @@ class ProfileInfoCard extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: onEditProfile ?? () {},
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF03699B),
-                side: const BorderSide(color: Color(0xFFCBD5E1)),
+                foregroundColor: Colors.tertiary,
+                side: const BorderSide(color: Color(0xFFBAE6FD)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
               icon: const Icon(Icons.person_outline_rounded, size: 19),
-              label: const Text(
+              label: Text(
                 'Edit profil',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppTextStyle.bold.copyWith(fontSize: 14),
               ),
             ),
           ),

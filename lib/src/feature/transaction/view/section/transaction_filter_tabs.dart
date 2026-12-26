@@ -58,17 +58,17 @@ class _FilterChipButton extends StatelessWidget {
         height: 38,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFFDDF0FB) : const Color(0xFFFFFFFF),
+          color: isActive ? const Color(0xFFE0F2FE) : const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? Colors.secondary : const Color(0xFFE1ECF4),
+            color: isActive ? Colors.primary : const Color(0xFFE0F2FE),
           ),
         ),
         child: Text(
           label,
           style: (isActive ? AppTextStyle.bold : AppTextStyle.medium).copyWith(
             fontSize: 13,
-            color: isActive ? const Color(0xFF0369A1) : Colors.neutral,
+            color: isActive ? Colors.tertiary : Colors.neutral,
           ),
         ),
       ),

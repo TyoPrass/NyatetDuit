@@ -1,4 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
+
+import '../../../../constant/text_style.dart';
 
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key, this.onPressed});
@@ -13,9 +16,9 @@ class LogoutButton extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: onPressed ?? () {},
         style: OutlinedButton.styleFrom(
-          backgroundColor: Colors.white,
-          foregroundColor: const Color(0xFFB91C1C),
-          side: const BorderSide(color: Color(0xFFE2E8F0)),
+          backgroundColor: material.Colors.white,
+          foregroundColor: const Color(0xFFC62828),
+          side: const BorderSide(color: Color(0xFFE0F2FE)),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -23,11 +26,11 @@ class LogoutButton extends StatelessWidget {
         icon: const Icon(
           Icons.logout_rounded,
           size: 20,
-          color: Color(0xFFB91C1C),
+          color: Color(0xFFC62828),
         ),
-        label: const Text(
+        label: Text(
           'Keluar dari akun',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          style: AppTextStyle.bold.copyWith(fontSize: 15),
         ),
       ),
     );

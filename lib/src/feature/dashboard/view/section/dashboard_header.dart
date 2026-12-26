@@ -25,11 +25,11 @@ class DashboardHeader extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 24,
-          backgroundColor: const Color(0xFFE1ECF4),
+          backgroundColor: const Color(0xFFE0F2FE),
           backgroundImage: hasPhoto ? NetworkImage(photoUrl!) : null,
           child: hasPhoto
               ? null
-              : const Icon(Icons.person, color: Color(0xFF64748B)),
+              : const Icon(Icons.person, color: Colors.neutral),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -68,11 +68,11 @@ class DashboardHeader extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFFFFFFF),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFE1ECF4)),
+              border: Border.all(color: const Color(0xFFE0F2FE)),
             ),
             child: const Icon(
               Icons.notifications_none,
-              color: Color(0xFF0369A1),
+              color: Colors.tertiary,
             ),
           ),
         ),

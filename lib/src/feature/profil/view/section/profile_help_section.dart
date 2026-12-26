@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
+
+import '../../../../constant/color.dart';
+import '../../../../constant/text_style.dart';
 
 class ProfileHelpSection extends StatelessWidget {
   const ProfileHelpSection({super.key, this.onTap});
@@ -10,17 +14,16 @@ class ProfileHelpSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Bantuan',
-          style: TextStyle(
+          style: AppTextStyle.extraBold.copyWith(
             fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: Colors.neutralDark,
           ),
         ),
         const SizedBox(height: 14),
         Material(
-          color: Colors.white,
+          color: material.Colors.white,
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
             onTap: onTap ?? () {},
@@ -29,7 +32,7 @@ class ProfileHelpSection extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: const Color(0xFFE0F2FE)),
               ),
               child: Row(
                 children: [
@@ -37,35 +40,33 @@ class ProfileHelpSection extends StatelessWidget {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEAF5FC),
+                      color: const Color(0xFFE0F2FE),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       Icons.help_outline_rounded,
-                      color: Color(0xFF0284C7),
+                      color: Colors.tertiary,
                       size: 21,
                     ),
                   ),
                   const SizedBox(width: 14),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Pusat bantuan',
-                          style: TextStyle(
+                          style: AppTextStyle.bold.copyWith(
                             fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F172A),
+                            color: Colors.neutralDark,
                           ),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
                           'Panduan menggunakan Saku',
-                          style: TextStyle(
+                          style: AppTextStyle.regular.copyWith(
                             fontSize: 13,
-                            fontWeight: FontWeight.w400,
-                            color: Color(0xFF64748B),
+                            color: Colors.neutral,
                           ),
                         ),
                       ],
@@ -74,7 +75,7 @@ class ProfileHelpSection extends StatelessWidget {
                   const SizedBox(width: 8),
                   const Icon(
                     Icons.chevron_right_rounded,
-                    color: Color(0xFF64748B),
+                    color: Colors.neutral,
                     size: 20,
                   ),
                 ],

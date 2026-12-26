@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Colors;
 import 'package:material_ui/material_ui.dart' as material show Colors;
 
+import '../../../../constant/color.dart';
 import '../../../../constant/text_style.dart';
 
 class DashboardBalanceCard extends StatelessWidget {
@@ -18,7 +19,7 @@ class DashboardBalanceCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0B5C8E), Color(0xFF004A7C)],
+          colors: [Colors.primary, Colors.tertiary],
         ),
       ),
       child: Column(
@@ -32,7 +33,7 @@ class DashboardBalanceCard extends StatelessWidget {
                 style: AppTextStyle.medium.copyWith(
                   fontSize: 11,
                   letterSpacing: 1.2,
-                  color: material.Colors.white.withValues(alpha: 0.75),
+                  color: material.Colors.white.withValues(alpha: 0.85),
                 ),
               ),
               Container(
@@ -41,14 +42,14 @@ class DashboardBalanceCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F3FC),
-                  borderRadius: BorderRadius.circular(8),
+                  color: material.Colors.white,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '3 dompet aktif',
                   style: AppTextStyle.semiBold.copyWith(
                     fontSize: 11,
-                    color: const Color(0xFF0369A1),
+                    color: Colors.neutralDark,
                   ),
                 ),
               ),
@@ -68,14 +69,14 @@ class DashboardBalanceCard extends StatelessWidget {
               Icon(
                 Icons.calendar_month_outlined,
                 size: 16,
-                color: material.Colors.white.withValues(alpha: 0.75),
+                color: material.Colors.white.withValues(alpha: 0.85),
               ),
               const SizedBox(width: 6),
               Text(
                 'Periode Oktober 2025',
                 style: AppTextStyle.regular.copyWith(
                   fontSize: 13,
-                  color: material.Colors.white.withValues(alpha: 0.75),
+                  color: material.Colors.white.withValues(alpha: 0.85),
                 ),
               ),
             ],
@@ -84,7 +85,7 @@ class DashboardBalanceCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Divider(
               height: 1,
-              color: material.Colors.white.withValues(alpha: 0.24),
+              color: material.Colors.white.withValues(alpha: 0.3),
             ),
           ),
           Row(
@@ -94,27 +95,38 @@ class DashboardBalanceCard extends StatelessWidget {
                 'Cash · BCA · GoPay',
                 style: AppTextStyle.regular.copyWith(
                   fontSize: 12,
-                  color: material.Colors.white.withValues(alpha: 0.75),
+                  color: material.Colors.white.withValues(alpha: 0.85),
                 ),
               ),
               InkWell(
                 onTap: onPrivacyTap,
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.visibility_outlined,
-                      size: 18,
-                      color: Color(0xFFFFFFFF),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Privasi',
-                      style: AppTextStyle.semiBold.copyWith(
-                        fontSize: 12,
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.tertiary,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.visibility_outlined,
+                        size: 16,
                         color: material.Colors.white,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 6),
+                      Text(
+                        'Privasi',
+                        style: AppTextStyle.semiBold.copyWith(
+                          fontSize: 12,
+                          color: material.Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

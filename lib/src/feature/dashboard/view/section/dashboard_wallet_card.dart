@@ -24,7 +24,7 @@ class DashboardWalletCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE1ECF4)),
+        border: Border.all(color: const Color(0xFFE0F2FE)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,22 +36,22 @@ class DashboardWalletCard extends StatelessWidget {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDDF0FB),
+                  color: const Color(0xFFE0F2FE),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, size: 16, color: const Color(0xFF0369A1)),
+                child: Icon(icon, size: 16, color: Colors.tertiary),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F3FC),
+                  color: const Color(0xFFF0F9FF),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   badge,
                   style: AppTextStyle.semiBold.copyWith(
                     fontSize: 10,
-                    color: const Color(0xFF0369A1),
+                    color: Colors.tertiary,
                   ),
                 ),
               ),

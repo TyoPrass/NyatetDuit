@@ -19,37 +19,43 @@ class DashboardWalletSummarySection extends StatelessWidget {
           onActionTap: onSeeAllTap,
         ),
         const SizedBox(height: 12),
-        const IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: DashboardWalletCard(
-                  name: 'Dompet tunai',
-                  badge: 'Tunai',
-                  balance: 'Rp850.000',
-                  icon: Icons.payments_outlined,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: const [
+                SizedBox(
+                  width: 150,
+                  child: DashboardWalletCard(
+                    name: 'Dompet tunai',
+                    badge: 'Tunai',
+                    balance: 'Rp850.000',
+                    icon: Icons.payments_outlined,
+                  ),
                 ),
-              ),
-              SizedBox(width: 8),
-              Expanded(
-                child: DashboardWalletCard(
-                  name: 'Rekening utama',
-                  badge: 'BCA',
-                  balance: 'Rp12.500.000',
-                  icon: Icons.credit_card,
+                SizedBox(width: 10),
+                SizedBox(
+                  width: 150,
+                  child: DashboardWalletCard(
+                    name: 'Rekening utama',
+                    badge: 'BCA',
+                    balance: 'Rp12.500.000',
+                    icon: Icons.credit_card,
+                  ),
                 ),
-              ),
-              SizedBox(width: 8),
-              Expanded(
-                child: DashboardWalletCard(
-                  name: 'GoPay',
-                  badge: 'Digital',
-                  balance: 'Rp1.500.000',
-                  icon: Icons.account_balance_wallet_outlined,
+                SizedBox(width: 10),
+                SizedBox(
+                  width: 150,
+                  child: DashboardWalletCard(
+                    name: 'GoPay',
+                    badge: 'Digital',
+                    balance: 'Rp1.500.000',
+                    icon: Icons.account_balance_wallet_outlined,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],

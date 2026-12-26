@@ -30,7 +30,7 @@ class DashboardSummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE1ECF4)),
+        border: Border.all(color: const Color(0xFFE0F2FE)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

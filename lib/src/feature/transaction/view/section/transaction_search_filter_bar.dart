@@ -21,7 +21,7 @@ class TransactionHeaderSearchFilterBar extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFFFFFFF),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFE1ECF4)),
+              border: Border.all(color: const Color(0xFFE0F2FE)),
             ),
             child: TextField(
               onChanged: context.read<TranscationViewModel>().updateSearchQuery,
@@ -56,7 +56,7 @@ class TransactionHeaderSearchFilterBar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFFFFFFFF),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE1ECF4)),
+                border: Border.all(color: const Color(0xFFE0F2FE)),
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(

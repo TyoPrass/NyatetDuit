@@ -6,4 +6,6 @@ class AppRoutes {
   static const String transaction = '/transaction';
   static const String balance = '/balance';
   static const String profile = '/profile';
+  static const String addTransaction = '/addTransaction';
+  static const String detailTransaction = '/detailTransaction';
 }

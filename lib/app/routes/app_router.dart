@@ -1,4 +1,8 @@
 import 'package:catat_duit/app/routes/app_routes.dart';
+import 'package:catat_duit/src/feature/add_transcation/view/add_transaction_page.dart';
+import 'package:catat_duit/src/feature/add_transcation/view/detail_transaction_page.dart';
+import 'package:catat_duit/src/feature/add_transcation/view_model/add_transaction_view_model.dart';
+import 'package:catat_duit/src/feature/add_transcation/view_model/detail_transaction_view_mode.dart';
 import 'package:catat_duit/src/feature/balance/view/balance_page.dart';
 import 'package:catat_duit/src/feature/balance/view_model/balance_view_model.dart';
 import 'package:catat_duit/src/feature/dashboard/view/dashboard_page.dart';
@@ -88,6 +92,26 @@ class AppRouter {
           return BlocProvider(
             create: (context) => ProfileViewModel(),
             child: const ProfilePage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.addTransaction,
+        name: AppRoutes.addTransaction,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => AddTransactionViewModel(),
+            child: const AddTransactionPage(),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.detailTransaction,
+        name: AppRoutes.detailTransaction,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => DetailTransactionViewModel(),
+            child: const DetailTransactionPage(),
           );
         },
       ),

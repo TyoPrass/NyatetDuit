@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' as material show Colors;
 
 import '../../../../constant/color.dart';
 import '../../../../constant/text_style.dart';
@@ -14,9 +15,13 @@ class TransactionSummaryCards extends StatelessWidget {
           child: _SummaryCard(
             label: 'Pemasukan',
             amountText: '+Rp8.500.000',
-            labelColor: Color(0xFF0369A1),
-            backgroundColor: Color(0xFFFFFFFF),
-            borderColor: Color(0xFFE1ECF4),
+            labelColor: material.Colors.white,
+            amountColor: material.Colors.white,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Colors.primary, Colors.tertiary],
+            ),
           ),
         ),
         SizedBox(width: 12),
@@ -25,8 +30,13 @@ class TransactionSummaryCards extends StatelessWidget {
             label: 'Pengeluaran',
             amountText: '−Rp3.650.000',
             labelColor: Color(0xFFC62828),
-            backgroundColor: Color(0xFFFFF4F3),
-            borderColor: Color(0xFFFDEAEA),
+            amountColor: Colors.neutralDark,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFFFF5F5), Color(0xFFFEE2E2)],
+            ),
+            borderColor: Color(0xFFFECACA),
           ),
         ),
       ],
@@ -38,15 +48,17 @@ class _SummaryCard extends StatelessWidget {
   final String label;
   final String amountText;
   final Color labelColor;
-  final Color backgroundColor;
-  final Color borderColor;
+  final Color amountColor;
+  final Gradient gradient;
+  final Color? borderColor;
 
   const _SummaryCard({
     required this.label,
     required this.amountText,
     required this.labelColor,
-    required this.backgroundColor,
-    required this.borderColor,
+    required this.amountColor,
+    required this.gradient,
+    this.borderColor,
   });
 
   @override
@@ -54,9 +66,9 @@ class _SummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor),
+        gradient: gradient,
+        borderRadius: BorderRadius.circular(18),
+        border: borderColor != null ? Border.all(color: borderColor!) : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,7 +88,7 @@ class _SummaryCard extends StatelessWidget {
               amountText,
               style: AppTextStyle.extraBold.copyWith(
                 fontSize: 18,
-                color: Colors.neutralDark,
+                color: amountColor,
               ),
             ),
           ),
